@@ -27,7 +27,7 @@ fun AppNavGraph(
             HomeScreen(
                 posts = blogViewModel.posts,
                 onPostClick = {postId ->
-
+                    navController.navigate(AppDestanation.postDetailRoute(postId))
                 })}
         composable(AppDestanation.CREATE) {
             CreateScreen(onSavePost = { title, content ->

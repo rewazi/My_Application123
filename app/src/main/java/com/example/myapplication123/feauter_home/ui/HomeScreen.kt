@@ -51,7 +51,8 @@ fun HomeScreen(
             items(posts, key = { it.id }) { post ->
                 Card(
                     onClick = { onPostClick(post.id) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(

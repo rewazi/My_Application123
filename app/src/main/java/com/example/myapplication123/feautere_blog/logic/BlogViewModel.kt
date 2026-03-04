@@ -6,6 +6,11 @@ import com.example.myapplication123.data.model.BlogPost
 class BlogViewModel: ViewModel() {
     val posts =mutableListOf<BlogPost>()
 
+    fun getPostId(postId: Long): BlogPost? {
+        return posts.find { it.id == postId }
+    }
+
+
     fun addPost(title: String,content: String){
         val cleanTitle = title.trim()
         val cleanContent = content.trim()

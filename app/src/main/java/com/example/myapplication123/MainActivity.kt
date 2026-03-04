@@ -8,21 +8,27 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.myapplication123.core.navigation.AppNavGraph
+import com.example.myapplication123.core.settings.ThemePreferences
 import com.example.myapplication123.feauter_navbar.logic.BottomBarNavigator
 import com.example.myapplication123.feauter_navbar.logic.ui.AppBottomBar
 
 import com.example.myapplication123.ui.theme.MyApplication123Theme
 import  com.example.myapplication123.feautere_blog.logic.BlogViewModel
+import kotlinx.coroutines.launch
+
 //import androidx.compose.foundation.layout.Box
 //import androidx.compose.foundation.layout.padding
 //import androidx.compose.material3.Scaffold
@@ -81,21 +87,25 @@ class MainActivity : ComponentActivity(){
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var darkTheme by rememberSaveable() { mutableStateOf(false) }
-            MyApplication123Theme(
+
+            val context = LocalContext.current
+            val themePrefs = remember { ThemePreferences(context) }
+            val darkTheme by themePrefs.darkModeFlow.collectAsState(initial = false)
+            MyApplication123Theme (
                 darkTheme = darkTheme,
                 dynamicColor = false
             ) {
                 AppEntry(
-                    darkTheme =darkTheme,
-                    onDarkThemeChange = {darkTheme = it}
+                    darkTheme = darkTheme,
+                    onDarkThemeChange = { enabled ->
+                        lifecycleScope.launch {
+                            themePrefs.setDarkMode(enabled)
+                        }
+                    }
                 )
             }
-
         }
     }
-}
-
 @Composable
 fun AppEntry(
     darkTheme: Boolean,
@@ -131,6 +141,7 @@ fun AppEntry(
             )
         }
     }
+}
 }
 
 /*
